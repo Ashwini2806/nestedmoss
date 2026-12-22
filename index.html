@@ -146,9 +146,7 @@
     <p><strong>Studio:</strong> YOUR STUDIO ADDRESS, Chennai</p>
     <p><strong>Instagram:</strong> <a href="https://instagram.com/YOURHANDLE" target="_blank" rel="noopener">@YOURHANDLE</a></p>
   </div>
-  <form name="enquiry" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="company-website" class="form">
-    <input type="hidden" name="form-name" value="enquiry">
-    <p class="hidden"><label>Leave this empty <input name="company-website"></label></p>
+  <form id="enquiry" class="form">
     <label>Name<input type="text" name="name" required autocomplete="name"></label>
     <label>Phone<input type="tel" name="phone" required autocomplete="tel"></label>
     <label>I am a
@@ -161,7 +159,8 @@
     </label>
     <label>Approx. wall size (sq ft)<input type="text" name="wall-size"></label>
     <label class="full">Tell us about the space<textarea name="message" rows="4"></textarea></label>
-    <button type="submit" class="full">Send enquiry</button>
+    <button type="submit" class="full">Send enquiry on WhatsApp</button>
+    <p class="full form-note">This opens WhatsApp with your details filled in. Just press send.</p>
   </form>
 </section>
 </main>
@@ -178,6 +177,27 @@
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2L9 9.5z"/></svg>
   <span>WhatsApp us</span>
 </a>
+
+<script>
+  // Change this one number when the business WhatsApp number is ready (country code, no + or spaces)
+  var WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) {
+    a.href = a.href.replace("91XXXXXXXXXX", WHATSAPP_NUMBER);
+  });
+
+  document.getElementById("enquiry").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var msg = "Hi Nested Moss, I'd like a quote.\n\n" +
+      "Name: " + f.name.value + "\n" +
+      "Phone: " + f.phone.value + "\n" +
+      "I am a: " + f["customer-type"].value + "\n" +
+      "Wall size: " + (f["wall-size"].value || "-") + " sq ft\n" +
+      "About the space: " + (f.message.value || "-");
+    window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
+  });
+</script>
 
 </body>
 </html>
